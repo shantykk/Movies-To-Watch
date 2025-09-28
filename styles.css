@@ -39,11 +39,11 @@ body{
  }
 
  #movie-list ul li{
-    display: flex;right: 20%;
+    display: flex;
     justify-content: space-between;
-
+    align-items: center;
  }
- 
+
  #movie-list ul li:hover{
     border-left: #e6b3b3 2px solid;
     background: #444;
@@ -55,18 +55,19 @@ body{
     color: #fff;
     padding: 5px 10px;
     cursor: pointer;
-    
-
+    margin-left: 10px;
  }
 
  .delete:hover{
     background: #444;
-    
+ }
+
+ .delete i{
+    margin-right: 5px;
  }
 
  #add-movie{
     width: 400px;
-    
     margin: 0 auto;
  }
 
@@ -77,7 +78,8 @@ body{
     width: 300px;
     border-radius: 4px;
  }
- #add-movie{
+
+ #add-btn{
     background: green;
     border: none;
     color: #fff;
@@ -85,11 +87,8 @@ body{
     border-radius: 4px;
     cursor: pointer;
     font-size: 16px;
-
  }
 
- #add-movie button:hover{
+ #add-btn:hover{
     background: darkgreen;
-
  }
-

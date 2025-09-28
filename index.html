@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Movies to Watch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -11,25 +12,32 @@
             <h1 class="title">Movies to Watch</h1>
         </header>
         <section id="movie-list">
-            <ul>
+            <ul id="movie-ul">
                 <li>
                     <span class="name">The Avengers</span>
-                    <span class="delete">Delete</span>
+                    <span class="delete"><i class="fa-solid fa-trash"></i> Delete</span>
                 </li>
                 <li>
                     <span class="name">The Big Bang Theory</span>
-                    <span class="delete">Delete</span>
+                    <span class="delete"><i class="fa-solid fa-trash"></i> Delete</span>
                 </li>
                 <li>
                     <span class="name">FRIENDS</span>
-                    <span class="delete">Delete</span>
+                    <span class="delete"><i class="fa-solid fa-trash"></i> Delete</span>
                 </li>
                 <li>
                     <span class="name">Rick And Morty</span>
-                    <span class="delete">Delete</span>
+                    <span class="delete"><i class="fa-solid fa-trash"></i> Delete</span>
                 </li>
             </ul>
         </section>
+        <form id="add-movie">
+            <input type="text" id="movie-input" placeholder="Search for Movie">
+            <button id="add-btn">Add</button>
+        </form>
+    </main>
+    <script src="./script.js"></script>
+</body>
         <form id="add-movie">
             <input type="text" placeholder="Search for Movie">
             <button>Add</button>
@@ -38,5 +46,4 @@
     <script src="./script.js"></script>
 </body>
 </html>
-
                         

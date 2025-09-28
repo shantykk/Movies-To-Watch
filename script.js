@@ -1,63 +1,47 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const list= document.querySelector("#movie-list ul")
-    const forms =document.forms
+// Get the movie list and form elements
+const movieList = document.getElementById('movie-ul');
+const movieInput = document.getElementById('movie-input');
+const addBtn = document.getElementById('add-btn');
 
+// Function to add a movie to the list
+function addMovie(movieName) {
+    const li = document.createElement('li');
+    const nameSpan = document.createElement('span');
+    nameSpan.classList.add('name');
+    nameSpan.textContent = movieName;
 
-    list.addEventListener("click", function (e) {
-        if (e.target.className ='delete'){
-            const li = e.target.parentElement;
-            li.parentNode.removeChild(li)
+    const deleteSpan = document.createElement('span');
+    deleteSpan.classList.add('delete');
+    deleteSpan.innerHTML = '<i class="fa-solid fa-trash"></i> Delete';
 
-        }
-    
-    })
+    li.appendChild(nameSpan);
+    li.appendChild(deleteSpan);
 
-    const addMovieForm = forms['add-movie']
-    addMovieForm.addEventListener("submit", function (event){
-        event.preventDefault()
+    movieList.appendChild(li);
 
+    // Add event listener to the delete button
+    deleteSpan.addEventListener('click', () => {
+        movieList.removeChild(li);
+    });
+}
 
-        const value = addMovieForm.querySelector('input[type="text"]').value
-        console.log(value);
-        if(!value) {
-            alert("Please enter a movie name!")
-            console.log("Please enter a movie name!")
-            return
-        }
+// Add event listener to the add button
+addBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const movieName = movieInput.value;
+    if (movieName) {
+        addMovie(movieName);
+        movieInput.value = '';
+    }
+});
 
-        const li = document.createElement('li') //   <li></li>
-        const movieNamev = document.createElement('span')  // <span></>
-        const deleteButton = document.createElement('span')  // <span></>
-
-
-        movieNamev.textContent = value
-        deleteButton.textContent = 'Delete'
-
-        movieNamev.classList.add('name')
-        deleteButton.classList.add('delete')
-
-
-        li.appendChild(movieNamev)
-        li.appendChild(deleteButton)
-        list.appendChild(li)
-
-        addMovieForm.reset()
-
-
-    })
-
-    
-
-    
-
-
-    
-    
-    
-    
-    
-    })
-
+// Add event listeners to the existing delete buttons
+const deleteBtns = document.querySelectorAll('.delete');
+deleteBtns.forEach((deleteBtn) => {
+    deleteBtn.addEventListener('click', () => {
+        deleteBtn.parentNode.parentNode.removeChild(deleteBtn.parentNode);
+    });
+});
     
 
 
